@@ -3,7 +3,7 @@ package com.mandiri.features.genre.viewmodel
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.mandiri.core.genre.domain.usecase.GetGenresUseCase
-import com.mandiri.features.genre.GenreUiState
+import com.mandiri.features.genre.model.GenreUiState
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow

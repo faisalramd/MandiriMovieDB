@@ -1,4 +1,4 @@
-package com.mandiri.features.genre
+package com.mandiri.features.genre.model
 
 import com.mandiri.core.genre.domain.model.Genre
 

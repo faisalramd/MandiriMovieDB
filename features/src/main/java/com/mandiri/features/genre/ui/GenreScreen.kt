@@ -26,7 +26,7 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.mandiri.core.genre.domain.model.Genre
-import com.mandiri.features.genre.GenreUiState
+import com.mandiri.features.genre.model.GenreUiState
 import com.mandiri.features.genre.viewmodel.GenreViewModel
 
 @Composable

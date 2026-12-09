@@ -14,15 +14,12 @@ import androidx.compose.material3.TopAppBar
 import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.font.FontWeight
-import androidx.hilt.navigation.compose.hiltViewModel
-import com.mandiri.features.genre.ui.GenreScreen
-import com.mandiri.features.genre.viewmodel.GenreViewModel
+import com.mandiri.features.AppNavHost
 import com.mandiri.moviedb.ui.theme.MandiriMovieDBTheme
 import dagger.hilt.android.AndroidEntryPoint
 
 @AndroidEntryPoint
 class MainActivity : ComponentActivity() {
-
 
     @OptIn(ExperimentalMaterial3Api::class)
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -47,12 +44,7 @@ class MainActivity : ComponentActivity() {
                         )
                     }
                 ) { innerPadding ->
-                    val viewModel: GenreViewModel = hiltViewModel()
-                    GenreScreen(
-                        onItemClick = {},
-                        modifier = Modifier.padding(innerPadding),
-                        viewModel = viewModel
-                    )
+                    AppNavHost(modifier = Modifier.padding(innerPadding))
                 }
             }
         }
