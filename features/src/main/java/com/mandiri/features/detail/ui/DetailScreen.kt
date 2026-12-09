@@ -28,11 +28,9 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.mandiri.core.genre.domain.model.Genre
 import com.mandiri.features.detail.viewmodel.DetailViewModel
 import com.mandiri.features.genre.model.GenreUiState
-import com.mandiri.features.genre.viewmodel.GenreViewModel
 
 @Composable
 fun DetailScreen (
-    onBackClick: () -> Unit,
     viewModel: DetailViewModel,
     modifier: Modifier = Modifier
 ) {

@@ -6,8 +6,6 @@ import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.navigation.NavHostController
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
-import androidx.navigation.compose.rememberNavController
-import androidx.navigation.navDeepLink
 import com.mandiri.features.detail.ui.DetailScreen
 import com.mandiri.features.detail.viewmodel.DetailViewModel
 import com.mandiri.features.discovery.ui.DiscoveryScreen
@@ -26,8 +24,7 @@ data class Discovery(val genreId: Int)
 data class Detail(val movieId: Int)
 
 @Composable
-fun AppNavHost(modifier: Modifier = Modifier) {
-    val navController = rememberNavController()
+fun AppNavHost(navController: NavHostController, modifier: Modifier = Modifier) {
 
     NavHost(
         navController = navController,
@@ -45,15 +42,13 @@ fun AppNavHost(modifier: Modifier = Modifier) {
             val viewModel: DiscoveryViewModel = hiltViewModel()
             DiscoveryScreen(
                 viewModel = viewModel,
-                onItemClick = { navController.navigate(Detail(movieId = 0)) },
-                onBackClick = { navController.navigateUp() }
+                onItemClick = { navController.navigate(Detail(movieId = 0)) }
             )
         }
         composable<Detail> {
             val viewModel: DetailViewModel = hiltViewModel()
             DetailScreen(
-                viewModel = viewModel,
-                onBackClick = { navController.navigateUp() }
+                viewModel = viewModel
             )
         }
     }

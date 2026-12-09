@@ -31,7 +31,8 @@ kotlin {
     }
 }
 
-dependencies {implementation(project(":core"))
+dependencies {
+    implementation(project(":core"))
 
     // AndroidX
     implementation(platform(libs.androidx.compose.bom))
