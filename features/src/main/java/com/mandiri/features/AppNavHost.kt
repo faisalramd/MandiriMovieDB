@@ -35,14 +35,18 @@ fun AppNavHost(navController: NavHostController, modifier: Modifier = Modifier) 
             val viewModel: GenreViewModel = hiltViewModel()
             GenreScreen(
                 viewModel = viewModel,
-                onItemClick = { navController.navigate(Discovery(genreId = 0)) }
+                onItemClick = {
+                    navController.navigate(Discovery(genreId = it))
+                }
             )
         }
         composable<Discovery> {
             val viewModel: DiscoveryViewModel = hiltViewModel()
             DiscoveryScreen(
                 viewModel = viewModel,
-                onItemClick = { navController.navigate(Detail(movieId = 0)) }
+                onItemClick = {
+                    navController.navigate(Detail(movieId = 0))
+                }
             )
         }
         composable<Detail> {

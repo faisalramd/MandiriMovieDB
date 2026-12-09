@@ -31,7 +31,7 @@ import com.mandiri.features.genre.viewmodel.GenreViewModel
 
 @Composable
 fun GenreScreen (
-    onItemClick: () -> Unit,
+    onItemClick: (genreId: Int) -> Unit,
     viewModel: GenreViewModel,
     modifier: Modifier = Modifier
 ) {
@@ -73,8 +73,11 @@ fun GenreScreen (
 }
 
 @Composable
-private fun GenreItem(genre: Genre, onClick: () -> Unit) {
-    Card(onClick = onClick, modifier = Modifier.fillMaxWidth()) {
+private fun GenreItem(genre: Genre, onClick: (genreId: Int) -> Unit) {
+    Card(
+        onClick = { onClick(genre.id) },
+        modifier = Modifier.fillMaxWidth()
+    ) {
         Row(
             modifier = Modifier.padding(12.dp),
             verticalAlignment = Alignment.CenterVertically,

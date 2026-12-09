@@ -1,5 +1,6 @@
 package com.mandiri.features.discovery.ui
 
+import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -9,6 +10,8 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.lazy.rememberLazyListState
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.PlayArrow
 import androidx.compose.material3.Button
@@ -18,14 +21,22 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import coil.compose.AsyncImage
+import com.mandiri.core.discovery.domain.model.DiscoverMovie
 import com.mandiri.core.genre.domain.model.Genre
+import com.mandiri.features.discovery.model.DiscoveryUiState
 import com.mandiri.features.discovery.viewmodel.DiscoveryViewModel
 import com.mandiri.features.genre.model.GenreUiState
 
@@ -36,6 +47,17 @@ fun DiscoveryScreen (
     modifier: Modifier = Modifier
 ) {
     val state by viewModel.state.collectAsStateWithLifecycle()
+    val listState = rememberLazyListState()
+
+    val shouldLoadMore by remember {
+        derivedStateOf {
+            val last = listState.layoutInfo.visibleItemsInfo.lastOrNull()?.index ?: 0
+            last >= listState.layoutInfo.totalItemsCount - 5
+        }
+    }
+    LaunchedEffect(shouldLoadMore) {
+        if (shouldLoadMore) viewModel.loadMovies()
+    }
 
     Column(modifier = modifier.fillMaxSize()) {
         Row(
@@ -56,16 +78,25 @@ fun DiscoveryScreen (
             )
         }
         when (val stateData = state) {
-            GenreUiState.Loading -> CircularProgressIndicator()
-            is GenreUiState.Error -> Column {
-                Text(stateData.message)
-                Button(onClick = {viewModel.loadGenres()}) { Text("Retry") }
-            }
-            is GenreUiState.Success -> LazyColumn(
+            is DiscoveryUiState.Loading -> LazyColumn(
+                state = listState,
                 verticalArrangement = Arrangement.spacedBy(8.dp)
             ) {
-                items(stateData.genres, key = { it.id }) { genre ->
-                    GenreItem(genre, onItemClick)
+                items(stateData.movies, key = { it.id }) { genre ->
+                    MovieItem(genre, onItemClick)
+                }
+                item { CircularProgressIndicator() }
+            }
+            is DiscoveryUiState.Error -> Column {
+                Text(stateData.message)
+                Button(onClick = {viewModel.loadMovies()}) { Text("Retry") }
+            }
+            is DiscoveryUiState.Success -> LazyColumn(
+                state = listState,
+                verticalArrangement = Arrangement.spacedBy(8.dp)
+            ) {
+                items(stateData.movies, key = { it.id }) { genre ->
+                    MovieItem(genre, onItemClick)
                 }
             }
         }
@@ -73,20 +104,24 @@ fun DiscoveryScreen (
 }
 
 @Composable
-private fun GenreItem(genre: Genre, onClick: () -> Unit) {
+private fun MovieItem(movie: DiscoverMovie, onClick: () -> Unit) {
     Card(onClick = onClick, modifier = Modifier.fillMaxWidth()) {
         Row(
             modifier = Modifier.padding(12.dp),
             verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.spacedBy(12.dp)
         ) {
-            Icon(
-                imageVector = Icons.Filled.PlayArrow,
-                contentDescription = null,
-                modifier = Modifier.size(24.dp)
+            AsyncImage(
+                model = movie.posterUrl,
+                contentDescription = movie.title,
+                contentScale = ContentScale.Crop,
+                modifier = Modifier
+                    .size(64.dp)
+                    .clip(RoundedCornerShape(8.dp))
+                    .background(MaterialTheme.colorScheme.surfaceVariant)
             )
             Text(
-                text = genre.name,
+                text = movie.title,
                 style = MaterialTheme.typography.titleMedium,
                 fontWeight = FontWeight.Bold,
                 maxLines = 1,
