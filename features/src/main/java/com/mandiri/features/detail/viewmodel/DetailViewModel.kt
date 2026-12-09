@@ -1,9 +1,12 @@
 package com.mandiri.features.detail.viewmodel
 
+import androidx.lifecycle.SavedStateHandle
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
-import com.mandiri.core.genre.domain.usecase.GetGenresUseCase
-import com.mandiri.features.genre.model.GenreUiState
+import androidx.navigation.toRoute
+import com.mandiri.core.movie.domain.usecase.GetMovieDetailUseCase
+import com.mandiri.features.Detail
+import com.mandiri.features.detail.model.DetailUiState
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
@@ -13,22 +16,26 @@ import javax.inject.Inject
 
 @HiltViewModel
 class DetailViewModel @Inject constructor(
-    private val getGenres: GetGenresUseCase
+    savedStateHandle: SavedStateHandle,
+    private val getDetails: GetMovieDetailUseCase
 ) : ViewModel() {
 
-    private val _state = MutableStateFlow<GenreUiState>(GenreUiState.Loading)
-    val state: StateFlow<GenreUiState> = _state.asStateFlow()
+    private val movieId = savedStateHandle.toRoute<Detail>().movieId
+    private val _state = MutableStateFlow<DetailUiState>(DetailUiState.Loading)
+    val state: StateFlow<DetailUiState> = _state.asStateFlow()
 
     init {
-        loadGenres()
+        loadMovieDetail()
     }
 
-    fun loadGenres() {
+    fun loadMovieDetail() {
         viewModelScope.launch {
-            _state.value = GenreUiState.Loading
-            getGenres()
-                .onSuccess { _state.value = GenreUiState.Success(it) }
-                .onFailure { _state.value = GenreUiState.Error(it.message ?: "Something went wrong") }
+            _state.value = DetailUiState.Loading
+            getDetails(movieId)
+                .onSuccess {
+                    _state.value = DetailUiState.Success(it)
+                }
+                .onFailure { _state.value = DetailUiState.Error(it.message ?: "Something went wrong") }
         }
     }
 }

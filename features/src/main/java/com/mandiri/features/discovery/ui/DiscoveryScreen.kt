@@ -12,12 +12,9 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.PlayArrow
 import androidx.compose.material3.Button
 import androidx.compose.material3.Card
 import androidx.compose.material3.CircularProgressIndicator
-import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -35,14 +32,12 @@ import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import coil.compose.AsyncImage
 import com.mandiri.core.discovery.domain.model.DiscoverMovie
-import com.mandiri.core.genre.domain.model.Genre
 import com.mandiri.features.discovery.model.DiscoveryUiState
 import com.mandiri.features.discovery.viewmodel.DiscoveryViewModel
-import com.mandiri.features.genre.model.GenreUiState
 
 @Composable
 fun DiscoveryScreen (
-    onItemClick: () -> Unit,
+    onItemClick: (movieId: Int) -> Unit,
     viewModel: DiscoveryViewModel,
     modifier: Modifier = Modifier
 ) {
@@ -104,8 +99,11 @@ fun DiscoveryScreen (
 }
 
 @Composable
-private fun MovieItem(movie: DiscoverMovie, onClick: () -> Unit) {
-    Card(onClick = onClick, modifier = Modifier.fillMaxWidth()) {
+private fun MovieItem(movie: DiscoverMovie, onClick: (movieId: Int) -> Unit) {
+    Card(
+        onClick = { onClick(movie.id) },
+        modifier = Modifier.fillMaxWidth()
+    ) {
         Row(
             modifier = Modifier.padding(12.dp),
             verticalAlignment = Alignment.CenterVertically,

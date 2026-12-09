@@ -45,7 +45,7 @@ fun AppNavHost(navController: NavHostController, modifier: Modifier = Modifier) 
             DiscoveryScreen(
                 viewModel = viewModel,
                 onItemClick = {
-                    navController.navigate(Detail(movieId = 0))
+                    navController.navigate(Detail(movieId = it))
                 }
             )
         }
