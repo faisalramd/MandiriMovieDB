@@ -37,13 +37,13 @@ fun GenreScreen (
 ) {
     val state by viewModel.state.collectAsStateWithLifecycle()
 
-    Column(modifier = modifier.fillMaxSize()) {
+    Column(modifier = modifier.fillMaxSize().padding(horizontal = 16.dp)) {
         Row(
             verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.spacedBy(4.dp),
             modifier = Modifier
                 .fillMaxWidth()
-                .padding(start = 16.dp, top = 16.dp, end = 16.dp)
+                .padding(vertical = 16.dp)
         ) {
             Text(
                 text = "Genre",
