@@ -7,8 +7,8 @@ sdk.dir=XXXXX
 THEMOVIEDB_TOKEN=XXXXX
 ```
 
-**Planning & Summary Document:**
+**Planning & Summary Document:** <br>
 https://docs.google.com/document/d/1R2ORiMFSN36X8lECrgYszdXamGPLy_yMItPRqqBZALo/edit?usp=sharing
 
-**Downloadable APK**
+**Downloadable APK**: <br>
 https://drive.google.com/file/d/1DMMvQ_DhoJzI2Y20RugGCLmhS_Z0KAtO/view?usp=sharing
